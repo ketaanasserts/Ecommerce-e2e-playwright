@@ -49,7 +49,12 @@ export class LoginPage {
 
   // 🔥 Check if error message is displayed
   async isErrorMessageDisplayed(): Promise<boolean> {
-    return await this.errorMessage.isVisible();
+    try {
+      await this.errorMessage.waitFor({ state: "visible", timeout: 5000 });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   // 🔥 Clear email input

@@ -87,4 +87,23 @@ export class RegistrationPage {
   async checkPrivacyPolicy() {
     await this.privacyPolicyCheckbox.check();
   }
+
+  // 🔥 Get error message text
+  async getErrorMessage(): Promise<string> {
+    const errorLocator = this.page.locator(".alert-danger");
+    await errorLocator.waitFor({ state: "visible", timeout: 5000 });
+    return (await errorLocator.textContent()) || "";
+  }
+
+  // 🔥 Check if error message is displayed
+  async isErrorMessageDisplayed(): Promise<boolean> {
+    try {
+      await this.page
+        .locator(".alert-danger")
+        .waitFor({ state: "visible", timeout: 5000 });
+      return true;
+    } catch {
+      return false;
+    }
+  }
 }
